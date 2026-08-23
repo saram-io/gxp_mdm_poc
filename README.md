@@ -83,12 +83,6 @@ This prevents hallucination: agent cannot cite a regulation not in MDM.
 - Replace ingesters with real Jira API (search JQL: project=QMS AND type=Change) and Veeva Vault API
 - Add FastMCP to Claude Desktop config to use tools directly in Claude
 
-## Why This Corners Market
-
-You are not building another document vault. You are building the **System of Record for GxP Systems** that every future agent must query. Once biotechs have their inventory + dataflows + regs in your MDM, switching cost is high.
-
-Pricing angle: $1500/mo MDM + $500 per change assessment. A company does 200 changes/year = $100k value vs $200/hr consultants.
-
 ## Next Steps
 
 1. Show this to 3 QA heads in Dublin/SF Bay biotech
