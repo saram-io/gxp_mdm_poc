@@ -1,0 +1,35 @@
+[
+  {
+    "flow_id": "FLOW-001",
+    "source_system_id": "SYS-VEEVA-QMS-001",
+    "target_system_id": "SYS-SAP-003",
+    "interface_type": "API",
+    "data_entities": [
+      "Batch ID",
+      "Deviation ID",
+      "QC Status"
+    ],
+    "is_gxp_data": true
+  },
+  {
+    "flow_id": "FLOW-002",
+    "source_system_id": "SYS-BENCH-LIMS-002",
+    "target_system_id": "SYS-SAP-003",
+    "interface_type": "API",
+    "data_entities": [
+      "QC Status",
+      "Batch ID"
+    ],
+    "is_gxp_data": true
+  },
+  {
+    "flow_id": "FLOW-003",
+    "source_system_id": "SYS-BENCH-LIMS-002",
+    "target_system_id": "SYS-EXCEL-010",
+    "interface_type": "Manual",
+    "data_entities": [
+      "Potency Value"
+    ],
+    "is_gxp_data": true
+  }
+]

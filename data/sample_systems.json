@@ -1,0 +1,90 @@
+[
+  {
+    "system_id": "SYS-VEEVA-QMS-001",
+    "system_name": "Veeva Vault QMS",
+    "vendor": "Veeva",
+    "version": "24R2.1",
+    "previous_version": "24R1.3",
+    "gamp_category": "Cat4-Configurable",
+    "gxp_impact": "Direct",
+    "gxp_functions": [
+      "Deviation Management",
+      "CAPA Management",
+      "E-Signature for Batch Release"
+    ],
+    "hosting_type": "Validated Cloud AWS",
+    "validation_status": "Validated",
+    "last_validated_date": "2024-10-15",
+    "next_periodic_review_date": "2025-10-15",
+    "intended_use": "Manage GxP deviations and CAPAs that can impact product quality and batch release",
+    "part11_applicable": true,
+    "owner_department": "QA",
+    "electronic_records": [
+      {
+        "record_id": "REC-QMS-001",
+        "record_type": "Deviation Record",
+        "is_gxp_record": true,
+        "retention_years": 15,
+        "alcoa": [
+          "Attributable",
+          "Legible",
+          "Contemporaneous",
+          "Original",
+          "Accurate",
+          "Complete"
+        ]
+      }
+    ]
+  },
+  {
+    "system_id": "SYS-BENCH-LIMS-002",
+    "system_name": "Benchling LIMS",
+    "vendor": "Benchling",
+    "version": "2024.11",
+    "gamp_category": "Cat4-Configurable",
+    "gxp_impact": "Direct",
+    "gxp_functions": [
+      "Sample Management",
+      "Potency Calculation - Custom",
+      "CoA Generation"
+    ],
+    "hosting_type": "Validated Cloud AWS",
+    "validation_status": "Validated",
+    "last_validated_date": "2024-09-01",
+    "next_periodic_review_date": "2025-09-01",
+    "intended_use": "LIMS for QC sample tracking and potency calculations used in batch release",
+    "part11_applicable": true,
+    "owner_department": "QC"
+  },
+  {
+    "system_id": "SYS-SAP-003",
+    "system_name": "SAP S/4HANA",
+    "vendor": "SAP",
+    "version": "2023 FPS02",
+    "gamp_category": "Cat4-Configurable",
+    "gxp_impact": "Direct",
+    "gxp_functions": [
+      "Batch Release",
+      "Material Management"
+    ],
+    "hosting_type": "On-Prem",
+    "validation_status": "Validated",
+    "part11_applicable": true,
+    "owner_department": "Supply Chain"
+  },
+  {
+    "system_id": "SYS-EXCEL-010",
+    "system_name": "CALC-POTENCY-02",
+    "vendor": "Internal Excel",
+    "version": "2.1",
+    "gamp_category": "Cat5-Custom",
+    "gxp_impact": "Direct",
+    "gxp_functions": [
+      "Potency Calculation for CoA"
+    ],
+    "hosting_type": "On-Prem",
+    "validation_status": "Validated",
+    "part11_applicable": false,
+    "owner_department": "QC"
+  }
+]

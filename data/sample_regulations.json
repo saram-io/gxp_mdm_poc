@@ -1,0 +1,41 @@
+[
+  {
+    "clause_id": "21CFR11.10a",
+    "regulation": "21 CFR Part 11",
+    "clause_number": "11.10(a)",
+    "title": "Validation",
+    "requirement_text": "Validation of systems to ensure accuracy, reliability, consistent intended performance",
+    "control_objective": "System must be validated for intended use"
+  },
+  {
+    "clause_id": "21CFR11.10b",
+    "regulation": "21 CFR Part 11",
+    "clause_number": "11.10(b)",
+    "title": "Audit Trail",
+    "requirement_text": "Ability to generate accurate and complete copies and secure, time-stamped audit trails",
+    "control_objective": "Audit trail must capture who, when, old/new, reason"
+  },
+  {
+    "clause_id": "21CFR11.10e",
+    "regulation": "21 CFR Part 11",
+    "clause_number": "11.10(e)",
+    "title": "Record Retention",
+    "requirement_text": "Secure retention of records for period required",
+    "control_objective": "Records retained per SOP retention"
+  },
+  {
+    "clause_id": "ANNEX11.7",
+    "regulation": "EU Annex 11",
+    "clause_number": "7",
+    "title": "Audit Trail",
+    "requirement_text": "Audit trail for GxP relevant data changes",
+    "control_objective": "Audit trail retained, not modifiable, reviewed"
+  },
+  {
+    "clause_id": "CSA-HIGH",
+    "regulation": "FDA CSA",
+    "clause_number": "High Risk",
+    "title": "High Risk Critical Thinking",
+    "requirement_text": "High risk GxP function requires robust assurance with scripted testing and documented evidence"
+  }
+]

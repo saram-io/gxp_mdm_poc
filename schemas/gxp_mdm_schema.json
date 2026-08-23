@@ -1,0 +1,531 @@
+{
+  "schema_version": "1.0.0",
+  "description": "AI-native GxP Master Data Management for Computer System Validation - Master Data Fabric Layer",
+  "entities": [
+    {
+      "name": "ComputerizedSystem",
+      "table": "computerized_systems",
+      "description": "Single source of truth for all computerized systems - GAMP 5 2nd Ed inventory",
+      "primary_key": "system_id",
+      "attributes": [
+        {
+          "name": "system_id",
+          "type": "string",
+          "example": "SYS-VEEVA-QMS-001",
+          "required": true,
+          "is_mdm_id": true
+        },
+        {
+          "name": "system_name",
+          "type": "string",
+          "example": "Veeva Vault QMS"
+        },
+        {
+          "name": "vendor",
+          "type": "string",
+          "example": "Veeva Systems"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "example": "24R2.1"
+        },
+        {
+          "name": "previous_version",
+          "type": "string",
+          "example": "24R1.3"
+        },
+        {
+          "name": "gamp_category",
+          "type": "enum",
+          "values": [
+            "Cat1-Infrastructure",
+            "Cat2-Firmware",
+            "Cat3-NonConfigurable",
+            "Cat4-Configurable",
+            "Cat5-Custom"
+          ],
+          "required": true
+        },
+        {
+          "name": "gxp_impact",
+          "type": "enum",
+          "values": [
+            "Direct",
+            "Indirect",
+            "No Impact",
+            "GxP Relevant"
+          ],
+          "required": true,
+          "determines_validation": true
+        },
+        {
+          "name": "gxp_functions",
+          "type": "array[string]",
+          "example": [
+            "Deviation Management",
+            "CAPA Management",
+            "Batch Release Decision Support"
+          ]
+        },
+        {
+          "name": "hosting_type",
+          "type": "enum",
+          "values": [
+            "SaaS",
+            "PaaS",
+            "On-Prem",
+            "Hybrid",
+            "Validated Cloud AWS",
+            "Validated Cloud Azure"
+          ]
+        },
+        {
+          "name": "validation_status",
+          "type": "enum",
+          "values": [
+            "Validated",
+            "Validation In Progress",
+            "Retired",
+            "Not Validated",
+            "Periodic Review Overdue"
+          ]
+        },
+        {
+          "name": "last_validated_date",
+          "type": "date"
+        },
+        {
+          "name": "next_periodic_review_date",
+          "type": "date"
+        },
+        {
+          "name": "intended_use",
+          "type": "text",
+          "example": "Manage GxP deviations and CAPAs that can impact product quality and batch release"
+        },
+        {
+          "name": "electronic_records",
+          "type": "array[ref:ElectronicRecord]"
+        },
+        {
+          "name": "part11_applicable",
+          "type": "boolean"
+        },
+        {
+          "name": "annex11_applicable",
+          "type": "boolean"
+        },
+        {
+          "name": "owner_department",
+          "type": "string",
+          "example": "QA"
+        },
+        {
+          "name": "system_owner",
+          "type": "string",
+          "example": "qa.owner@company.com"
+        }
+      ]
+    },
+    {
+      "name": "GxPFunction",
+      "table": "gxp_functions",
+      "primary_key": "function_id",
+      "attributes": [
+        {
+          "name": "function_id",
+          "type": "string",
+          "example": "FUNC-001"
+        },
+        {
+          "name": "system_id",
+          "type": "fk:ComputerizedSystem.system_id"
+        },
+        {
+          "name": "function_name",
+          "type": "string",
+          "example": "E-Signature for Batch Release"
+        },
+        {
+          "name": "is_gxp_critical",
+          "type": "boolean"
+        },
+        {
+          "name": "risk_level",
+          "type": "enum",
+          "values": [
+            "High",
+            "Medium",
+            "Low"
+          ]
+        },
+        {
+          "name": "decision_impact",
+          "type": "text",
+          "example": "Direct impact on product quality decision"
+        }
+      ]
+    },
+    {
+      "name": "ElectronicRecord",
+      "table": "electronic_records",
+      "description": "ALCOA+ record types per system - critical for Part 11 assessment",
+      "primary_key": "record_id",
+      "attributes": [
+        {
+          "name": "record_id",
+          "type": "string"
+        },
+        {
+          "name": "system_id",
+          "type": "fk"
+        },
+        {
+          "name": "record_type",
+          "type": "string",
+          "example": "Deviation Record, Audit Trail, E-Signature"
+        },
+        {
+          "name": "alcoa_principles",
+          "type": "array[enum]",
+          "values": [
+            "Attributable",
+            "Legible",
+            "Contemporaneous",
+            "Original",
+            "Accurate",
+            "Complete",
+            "Consistent",
+            "Enduring",
+            "Available"
+          ]
+        },
+        {
+          "name": "retention_years",
+          "type": "integer",
+          "example": 15
+        },
+        {
+          "name": "is_gxp_record",
+          "type": "boolean"
+        },
+        {
+          "name": "storage_location",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "DataFlow",
+      "table": "data_flows",
+      "primary_key": "flow_id",
+      "attributes": [
+        {
+          "name": "flow_id",
+          "type": "string"
+        },
+        {
+          "name": "source_system_id",
+          "type": "fk"
+        },
+        {
+          "name": "target_system_id",
+          "type": "fk"
+        },
+        {
+          "name": "interface_type",
+          "type": "enum",
+          "values": [
+            "API",
+            "Flat File",
+            "Manual",
+            "Middleware",
+            "Direct DB"
+          ]
+        },
+        {
+          "name": "data_entities",
+          "type": "array[string]",
+          "example": [
+            "Batch ID",
+            "Stability Results"
+          ]
+        },
+        {
+          "name": "is_gxp_data",
+          "type": "boolean"
+        },
+        {
+          "name": "validation_required",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "RegulationClause",
+      "table": "regulation_clauses",
+      "primary_key": "clause_id",
+      "description": "Master data of applicable regulations - AI agent's ground truth to prevent hallucination",
+      "attributes": [
+        {
+          "name": "clause_id",
+          "type": "string",
+          "example": "21CFR11.10a"
+        },
+        {
+          "name": "regulation",
+          "type": "enum",
+          "values": [
+            "21 CFR Part 11",
+            "EU Annex 11",
+            "GAMP 5",
+            "FDA CSA",
+            "ICH Q7",
+            "ALCOA+"
+          ]
+        },
+        {
+          "name": "clause_number",
+          "type": "string",
+          "example": "11.10(a)"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "example": "Validation of systems"
+        },
+        {
+          "name": "requirement_text",
+          "type": "text"
+        },
+        {
+          "name": "control_objective",
+          "type": "text"
+        },
+        {
+          "name": "typical_test",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "Supplier",
+      "table": "suppliers",
+      "primary_key": "supplier_id",
+      "attributes": [
+        {
+          "name": "supplier_id",
+          "type": "string"
+        },
+        {
+          "name": "supplier_name",
+          "type": "string"
+        },
+        {
+          "name": "supplier_type",
+          "type": "enum",
+          "values": [
+            "COTS Vendor",
+            "Cloud Provider",
+            "Custom Dev",
+            "Consulting"
+          ]
+        },
+        {
+          "name": "soc2_available",
+          "type": "boolean"
+        },
+        {
+          "name": "last_audit_date",
+          "type": "date"
+        },
+        {
+          "name": "audit_status",
+          "type": "enum",
+          "values": [
+            "Audited",
+            "Not Audited",
+            "High Risk"
+          ]
+        },
+        {
+          "name": "systems_supplied",
+          "type": "array[fk:ComputerizedSystem.system_id]"
+        }
+      ]
+    },
+    {
+      "name": "ValidationArtifact",
+      "table": "validation_artifacts",
+      "primary_key": "artifact_id",
+      "attributes": [
+        {
+          "name": "artifact_id",
+          "type": "string"
+        },
+        {
+          "name": "system_id",
+          "type": "fk"
+        },
+        {
+          "name": "artifact_type",
+          "type": "enum",
+          "values": [
+            "VP",
+            "URS",
+            "FRS",
+            "DS",
+            "RA",
+            "RTM",
+            "IQ",
+            "OQ",
+            "PQ",
+            "Summary",
+            "PeriodicReview",
+            "ImpactAssessment"
+          ]
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "approval_status",
+          "type": "enum",
+          "values": [
+            "Draft",
+            "In Review",
+            "Approved",
+            "Superseded"
+          ]
+        },
+        {
+          "name": "approval_date",
+          "type": "date"
+        },
+        {
+          "name": "storage_url",
+          "type": "string",
+          "example": "veeva://vault/artifact/123"
+        }
+      ]
+    },
+    {
+      "name": "ChangeRequest",
+      "table": "change_requests",
+      "primary_key": "change_id",
+      "attributes": [
+        {
+          "name": "change_id",
+          "type": "string",
+          "example": "JIRA-QMS-1245"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "change_category",
+          "type": "enum",
+          "values": [
+            "Major",
+            "Minor",
+            "Emergency",
+            "Security Patch"
+          ]
+        },
+        {
+          "name": "impacted_system_ids",
+          "type": "array[fk]"
+        },
+        {
+          "name": "source",
+          "type": "enum",
+          "values": [
+            "Jira",
+            "ServiceNow",
+            "Veeva QMS",
+            "Manual"
+          ]
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "values": [
+            "Open",
+            "Assessing",
+            "Approved",
+            "Implemented",
+            "Closed"
+          ]
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "ComputerizedSystem",
+      "to": "GxPFunction",
+      "type": "HAS_FUNCTION",
+      "cardinality": "1:N"
+    },
+    {
+      "from": "ComputerizedSystem",
+      "to": "ElectronicRecord",
+      "type": "GENERATES",
+      "cardinality": "1:N"
+    },
+    {
+      "from": "ComputerizedSystem",
+      "to": "ValidationArtifact",
+      "type": "VALIDATED_BY",
+      "cardinality": "1:N"
+    },
+    {
+      "from": "ComputerizedSystem",
+      "to": "Supplier",
+      "type": "SUPPLIED_BY",
+      "cardinality": "N:1"
+    },
+    {
+      "from": "ComputerizedSystem",
+      "to": "ComputerizedSystem",
+      "type": "INTERFACES_WITH",
+      "via": "DataFlow",
+      "cardinality": "M:N"
+    },
+    {
+      "from": "GxPFunction",
+      "to": "RegulationClause",
+      "type": "REGULATED_BY",
+      "cardinality": "M:N"
+    },
+    {
+      "from": "ElectronicRecord",
+      "to": "RegulationClause",
+      "type": "REQUIRES_CONTROL",
+      "cardinality": "M:N"
+    },
+    {
+      "from": "ChangeRequest",
+      "to": "ComputerizedSystem",
+      "type": "IMPACTS",
+      "cardinality": "M:N"
+    }
+  ],
+  "mdm_governance": {
+    "golden_record_rule": "system_id = vendor + system_name + major_version is unique. Version is attribute, not new record unless GxP impact changes.",
+    "stewardship": "QA owns GxP assessment, IT owns version/hosting, System Owner owns intended use",
+    "versioning": "All entities are slowly changing dimension type 2 with valid_from, valid_to, change_id",
+    "ai_consumption": {
+      "mcp_endpoint": "/mcp/gxp_inventory/query",
+      "graphql": "query { computerizedSystem(system_id) { gamp_category, gxp_impact, functions { is_gxp_critical }, electronicRecords { alcoa_principles }, interfaces { target_system, is_gxp_data } } }",
+      "vector_index": "Embed intended_use + gxp_functions + regulation text for RAG"
+    }
+  }
+}
